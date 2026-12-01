@@ -363,9 +363,9 @@ def send_message(to_user, access_token, city_name, weather, max_temperature, min
 
     # 2. 卡哇伊倒计时文案
     if wedding_days > 0:
-        progress_bar = f"🧸 敲敲木鱼：离领证/婚礼还剩 ⏳【 {wedding_days} 】天啦！冲鸭~ 🚀"
+        progress_bar = f"敲木鱼：离婚礼剩 {wedding_days} 天冲鸭~"
     else:
-        progress_bar = "🎉 今天是我们结婚的大喜日子啦！余生请多指教~ 💍✨"
+        progress_bar = "今天大喜日子！余生多指教~"
 
 
     # 获取所有生日数据和纪念日数据
