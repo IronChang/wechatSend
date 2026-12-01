@@ -366,6 +366,18 @@ def send_message(to_user, access_token, city_name, weather, max_temperature, min
         progress_bar = f"🧸 敲敲木鱼：离领证/婚礼还剩 ⏳【 {wedding_days} 】天啦！冲鸭~ 🚀"
     else:
         progress_bar = "🎉 今天是我们结婚的大喜日子啦！余生请多指教~ 💍✨"
+    
+    # 处理生日文案成固定的两个变量（对应后台的 birthday_1_text 和 birthday_2_text）
+    birthday_texts = []
+    for key, value in birthdays.items():
+        birth_day = get_birthday(value["birthday"], today)
+        if birth_day == 0:
+            birthday_texts.append("今天{}生日哦，祝生日快乐！".format(value["name"]))
+        else:
+            birthday_texts.append("{}的生日还有{}天".format(value["name"], birth_day))
+
+    b1_text = birthday_texts[0] if len(birthday_texts) > 0 else "暂无"
+    b2_text = birthday_texts[1] if len(birthday_texts) > 1 else "暂无"
 
     # 获取所有生日数据和纪念日数据
     birthdays = {}
@@ -381,6 +393,15 @@ def send_message(to_user, access_token, city_name, weather, max_temperature, min
         "url": "http://weixin.qq.com/download",
         "topcolor": "#FF0000",
         "data": {
+            "name": {
+                "value": "小遇" 
+            },
+            "birthday_1_text": {
+                "value": b1_text
+            },
+            "birthday_2_text": {
+                "value": b2_text
+            },
             "wedding_day": {
                 "value": wedding_days
             },
