@@ -155,12 +155,20 @@ def get_weather(province, city):
 全世界，我只想和你嗨。
 相爱是一门艺术，爱是两个人一起成长，这就必须得有交流，有交流才有了解，有了解才有更深的爱。
 """
+    # 💡 【新增】根据天气自动生成暖心提示
+    weather_tip = "今天也要开开心心的哦~"
+    if "雨" in weather:
+        weather_tip = "宝，外面下雨啦，出门记得带好雨伞，注意安全！"
+    elif int(temp) < 10:
+        weather_tip = "气温有点低哦，出门一定要穿厚点，千万别感冒了！"
+    elif int(temp) > 30:
+        weather_tip = "天气比较热，注意防暑降温，多喝水~"
 
     # 每日问候
     literature_all = str_all.split("\n")
     greetings_today = random.choice(literature_all)
 
-    return weather, temp, tempn, now_weather, wind_direction, air_humidity, ultraviolet_rays, air_quality, pm, sunrise, sunset, greetings_today
+    return weather, temp, tempn, now_weather, wind_direction, air_humidity, ultraviolet_rays, air_quality, pm, sunrise, sunset, greetings_today,weather_tip
 
 
 ##===================================================================================
@@ -343,6 +351,18 @@ def send_message(to_user, access_token, city_name, weather, max_temperature, min
     # 获取相识的日期差
     love_days_1 = str(today.__sub__(love_date_1)).split(" ")[0]
 
+    # 💒 【新增】计算结婚倒计时
+    wedding_year = int(config["wedding_date"].split("-")[0])
+    wedding_month = int(config["wedding_date"].split("-")[1])
+    wedding_day = int(config["wedding_date"].split("-")[2])
+    wedding_date_obj = date(wedding_year, wedding_month, wedding_day)
+    wedding_days = (wedding_date_obj - today).days
+    if wedding_days < 0:
+        wedding_days = 0
+
+    # 📈 【新增】简单的幸福进度条（可根据需要调整）
+    progress_bar = "[██████████░░░░░░░░░░] 50%"
+
     # 获取所有生日数据和纪念日数据
     birthdays = {}
     anniversary = {}
@@ -357,6 +377,15 @@ def send_message(to_user, access_token, city_name, weather, max_temperature, min
         "url": "http://weixin.qq.com/download",
         "topcolor": "#FF0000",
         "data": {
+            "wedding_day": {
+                "value": wedding_days
+            },
+            "progress_bar": {
+                "value": progress_bar
+            },
+            "weather_tip": {
+                "value": weather_tip
+            },
             "date": {
                 "value": "{} {}".format(today, week)
 #                 "color": get_color()
@@ -489,7 +518,7 @@ accessToken = get_access_token()
 users = config["user"]
 # 传入省份和市获取天气信息
 province, city = config["province"], config["city"]
-weather, max_temperature, min_temperature, now_weather, wind_direction, air_humidity, ultraviolet_rays, air_quality, pm, sunrise, sunset, greetings_today = get_weather(
+weather, max_temperature, min_temperature, now_weather, wind_direction, air_humidity, ultraviolet_rays, air_quality, pm, sunrise, sunset, greetings_today, weather_tip = get_weather(
     province, city)
 
 # 获取词霸每日金句
@@ -500,5 +529,5 @@ note_ch1, note_en1, greetings_today1= split_caihong_text2(split_source, note_ch,
 # 公众号推送消息
 for user in users:
     send_message(user, accessToken, city, weather, max_temperature, min_temperature, note_ch1, note_en1, now_weather,
-                 wind_direction, air_humidity, ultraviolet_rays, air_quality, pm, sunrise, sunset, greetings_today1)
+                 wind_direction, air_humidity, ultraviolet_rays, air_quality, pm, sunrise, sunset, greetings_today1, weather_tip)
 os.system("pause")
