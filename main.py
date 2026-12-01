@@ -156,12 +156,13 @@ def get_weather(province, city):
 相爱是一门艺术，爱是两个人一起成长，这就必须得有交流，有交流才有了解，有了解才有更深的爱。
 """
     # 💡 【新增】根据天气自动生成暖心提示
+    temp_int = int(temp.replace('℃', '')) if isinstance(temp, str) else int(temp)
     weather_tip = "今天也要开开心心的哦~"
     if "雨" in weather:
         weather_tip = "宝，外面下雨啦，出门记得带好雨伞，注意安全！"
-    elif int(temp) < 10:
+    elif temp_int < 10:
         weather_tip = "气温有点低哦，出门一定要穿厚点，千万别感冒了！"
-    elif int(temp) > 30:
+    elif temp_int > 30:
         weather_tip = "天气比较热，注意防暑降温，多喝水~"
 
     # 每日问候
@@ -360,8 +361,11 @@ def send_message(to_user, access_token, city_name, weather, max_temperature, min
     if wedding_days < 0:
         wedding_days = 0
 
-    # 📈 【新增】简单的幸福进度条（可根据需要调整）
-    progress_bar = "[██████████░░░░░░░░░░] 50%"
+    # 2. 卡哇伊倒计时文案
+    if wedding_days > 0:
+        progress_bar = f"🧸 敲敲木鱼：离领证/婚礼还剩 ⏳【 {wedding_days} 】天啦！冲鸭~ 🚀"
+    else:
+        progress_bar = "🎉 今天是我们结婚的大喜日子啦！余生请多指教~ 💍✨"
 
     # 获取所有生日数据和纪念日数据
     birthdays = {}
