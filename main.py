@@ -366,7 +366,17 @@ def send_message(to_user, access_token, city_name, weather, max_temperature, min
         progress_bar = f"🧸 敲敲木鱼：离领证/婚礼还剩 ⏳【 {wedding_days} 】天啦！冲鸭~ 🚀"
     else:
         progress_bar = "🎉 今天是我们结婚的大喜日子啦！余生请多指教~ 💍✨"
-    
+
+
+    # 获取所有生日数据和纪念日数据
+    birthdays = {}
+    anniversary = {}
+    for k, v in config.items():
+        if k[0:8] == "birthday":
+            birthdays[k] = v
+        if k[0:10] == "anniversar":
+            anniversary[k] = v
+            
     # 处理生日文案成固定的两个变量（对应后台的 birthday_1_text 和 birthday_2_text）
     birthday_texts = []
     for key, value in birthdays.items():
@@ -379,14 +389,7 @@ def send_message(to_user, access_token, city_name, weather, max_temperature, min
     b1_text = birthday_texts[0] if len(birthday_texts) > 0 else "暂无"
     b2_text = birthday_texts[1] if len(birthday_texts) > 1 else "暂无"
 
-    # 获取所有生日数据和纪念日数据
-    birthdays = {}
-    anniversary = {}
-    for k, v in config.items():
-        if k[0:8] == "birthday":
-            birthdays[k] = v
-        if k[0:10] == "anniversar":
-            anniversary[k] = v
+
     data = {
         "touser": to_user,
         "template_id": config["template_id"],
