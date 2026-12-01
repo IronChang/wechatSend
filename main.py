@@ -327,7 +327,7 @@ def get_ciba():
 
 def send_message(to_user, access_token, city_name, weather, max_temperature, min_temperature, note_ch, note_en,
                  now_weather, wind_direction, air_humidity, ultraviolet_rays, air_quality, pm, sunrise, sunset,
-                 greetings_today):
+                 greetings_today, weather_tip):
     url = "https://api.weixin.qq.com/cgi-bin/message/template/send?access_token={}".format(access_token)
     week_list = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"]
     year = localtime().tm_year
